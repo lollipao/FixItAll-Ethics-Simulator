@@ -1,0 +1,48 @@
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 290px;
+    max-height: 360px;
+}
+@media (min-width: 768px) {
+    .chart-container {
+        height: 320px;
+    }
+}
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+    background: #e7e5e4;
+    height: 0.45rem;
+    border-radius: 0.25rem;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -5px;
+    background-color: #0d9488;
+    height: 1.1rem;
+    width: 1.1rem;
+    border-radius: 9999px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+@keyframes ixPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.55); }
+    70%  { box-shadow: 0 0 0 7px rgba(13, 148, 136, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+}
+.ix-pulse { animation: ixPulse 1.8s ease-out infinite; }
+.ix-pulse.ix-bad { --pulse: rgba(225, 29, 72, 0.55); animation-name: ixPulseBad; }
+@keyframes ixPulseBad {
+    0%   { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55); }
+    70%  { box-shadow: 0 0 0 7px rgba(225, 29, 72, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .ix-pulse { animation: none; } }

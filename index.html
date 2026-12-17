@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixItAll Ethics Simulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+
+    </head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-teal-100 selection:text-teal-900 overflow-x-hidden">
+
+    <!-- Chosen Palette: Warm Stone Neutrals (bg-stone-50, bg-white, border-stone-200) with Deep Teal (teal-600/700) for ethical balance and Amber/Rose accents for cost floors and alerts. -->
+    <!-- Application Structure Plan: Restructured into 4 streamlined pages with concise copy for effortless scanning: 1) Home (Hero Banner, Group Name & Members placeholder, Scenario Overview, and Embedded YouTube Video placeholder), 2) Simulator (Simulator Premise, uncluttered Decision Interface with interactive Ethical Lens tooltips, and Consequence Dashboard with live 50+ Equilibrium Radar Chart), 3) How the Model Works (Simplified Rules & Justification chart/table plus Model-Wide Assumptions & Limitations), and 4) References, AI Use, and Contributions (clean placeholders with core citations). -->
+    <!-- Visualization & Content Choices:
+         1. Consequence Dashboard Radar Chart (Chart.js Canvas): Plots the 5 KPIs against the dotted 50-point Equilibrium baseline for instant visual feedback.
+         2. Ethical Trade-Off Bar Chart (Chart.js Canvas): Compares top ethical KPI gains against Profit penalties and Cost Floor % shifts.
+         3. Interactive Ethical Lens Tooltips (HTML/Tailwind + JS): Declutters the Simulator decision cards by tucking reader-friendly ethical explanations into hover/tap tooltip popovers.
+         4. Video & Team Placeholders (HTML/CSS/Tailwind): Clean, responsive placeholders without SVG or raster clutter.
+         Confirming NO SVG graphics used. NO Mermaid JS used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+                <span class="font-bold text-stone-900 text-lg tracking-tight">🔧 FixItAll Ethics Simulator</span>
+            </div>
+            <nav class="flex flex-wrap gap-1.5" aria-label="Main Navigation">
+                <button onclick="switchPage('home')" id="nav-home" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-teal-600 text-white shadow-sm transition">Home</button>
+                <button onclick="switchPage('simulator')" id="nav-simulator" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Simulator</button>
+                <button onclick="switchPage('model')" id="nav-model" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">How the Model Works</button>
+                <button onclick="switchPage('references')" id="nav-references" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">References, AI Use & Contributions</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+        <section id="page-home" class="space-y-6">
+            <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">Interactive Business Ethics Simulation</span>
+                <h1 class="text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">Can You Run an Ethical Repair Shop Without Going Bankrupt?</h1>
+                <p class="text-sm sm:text-base text-stone-600 max-w-2xl leading-relaxed">
+                    Step into the shoes of an electronics repair shop owner. Balance customer trust, data privacy, security, and e-waste reduction against real financial margins.
+                </p>
+                <div class="pt-1">
+                    <button onclick="switchPage('simulator')" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition">Launch Simulator →</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-3">
+                    <h2 class="text-base font-bold text-stone-900">👥 Group Name & Members</h2>
+                    <p class="text-xs text-stone-500">Project team details (placeholder — update before final submission).</p>
+                    <div class="p-4 rounded-xl bg-stone-50 border border-dashed border-stone-300 space-y-2 text-sm">
+                        <div class="font-bold text-teal-800">[Group Name Placeholder]</div>
+                        <ul class="text-xs text-stone-600 space-y-1">
+                            <li>• [Member 1 — Role / Contribution]</li>
+                            <li>• [Member 2 — Role / Contribution]</li>
+                            <li>• [Member 3 — Role / Contribution]</li>
+                            <li>• [Member 4 — Role / Contribution]</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-3">
+                    <h2 class="text-base font-bold text-stone-900">🎯 Scenario Overview</h2>
+                    <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                        Doing the right thing costs money. Genuine parts, certified data wiping, and fair diagnostics boost trust and sustainability—but raise your <strong>Break-Even Cost Floor</strong>.
+                    </p>
+                    <div class="grid grid-cols-5 gap-1.5 pt-2 text-center">
+                        <div class="p-2 rounded-xl bg-stone-50 border border-stone-200">
+                            <div class="text-sm">🤝</div>
+                            <div class="text-[11px] font-bold text-stone-800">Trust</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-stone-50 border border-stone-200">
+                            <div class="text-sm">🔒</div>
+                            <div class="text-[11px] font-bold text-stone-800">Privacy</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-stone-50 border border-stone-200">
+                            <div class="text-sm">🛡️</div>
+                            <div class="text-[11px] font-bold text-stone-800">Security</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-stone-50 border border-stone-200">
+                            <div class="text-sm">🌱</div>
+                            <div class="text-[11px] font-bold text-stone-800">Eco</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-stone-50 border border-stone-200">
+                            <div class="text-sm">💰</div>
+                            <div class="text-[11px] font-bold text-stone-800">Profit</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-teal-800 font-medium pt-1">Goal: Finish with all 5 KPIs at or above 50 points.</p>
+                </div>
+            </div>
+
+            <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-base font-bold text-stone-900">🎬 Project Walkthrough Video</h2>
+                    <span class="text-xs text-stone-400">Embedded Video Placeholder</span>
+                </div>
+                <div class="w-full aspect-video max-h-80 rounded-xl bg-stone-900 text-stone-200 flex flex-col items-center justify-center p-6 text-center border border-stone-300">
+                    <div class="w-12 h-12 rounded-full bg-teal-600 text-white flex items-center justify-center text-lg font-bold mb-3">▶</div>
+                    <div class="font-bold text-sm sm:text-base">YouTube Video Embed Placeholder</div>
+                    <p class="text-xs text-stone-400 mt-1 max-w-md">Replace this frame with your YouTube iframe embed URL showcasing the FixItAll Ethics Simulator.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-simulator" class="hidden space-y-6">
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Simulator Premise</span>
+                    <h2 class="text-lg font-bold text-stone-900">Handle an Incoming Repair Ticket</h2>
+                    <p class="text-xs sm:text-sm text-stone-600 mt-0.5">
+                        Pick your repair policies, keep markup above your Break-Even Floor, and score <strong>50+</strong> across all 5 areas.
+                    </p>
+                </div>
+                <div class="flex gap-2 shrink-0">
+                    <button onclick="loadBalancedPreset()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition">Ethical Preset</button>
+                    <button onclick="resetSimulator()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Reset</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500">Decision Interface</h3>
+                        <span class="text-[11px] text-stone-400">Hover or tap 💡 ⓘ ⚡ for details</span>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
+                        <div class="flex justify-between items-center text-xs relative">
+                            <span class="font-bold text-stone-900">1. 🔧 Repair Strategy</span>
+                            <button type="button" onclick="toggleTip('tip-repair')" onmouseenter="showTip('tip-repair')" onmouseleave="hideTip('tip-repair')" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 transition">💡 Ethical Lens</button>
+                            <div id="tip-repair" class="ethics-tip hidden absolute right-0 top-6 z-20 w-64 sm:w-72 p-3 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700">
+                                <div class="font-bold text-teal-300 mb-1">Why Repairing Matters</div>
+                                Making a new phone creates up to 80% of its lifetime carbon footprint. Fixing devices cuts e-waste, even though it takes more bench time.
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2" id="group-repair">
+                            <button onclick="selectToggle('repair', 'repair')" data-opt="repair" class="tog-btn py-2 px-2 rounded-xl text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">Repair Device</button>
+                            <button onclick="selectToggle('repair', 'replace')" data-opt="replace" class="tog-btn py-2 px-2 rounded-xl text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">Refurb Swap</button>
+                            <button onclick="selectToggle('repair', 'sell_new')" data-opt="sell_new" class="tog-btn py-2 px-2 rounded-xl text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">Sell New Unit</button>
+                        </div>
+                        <div id="note-repair" class="text-xs p-2 rounded-lg bg-stone-50 text-stone-500">Pick an option to see score shifts.</div>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
+                        <div class="flex justify-between items-center text-xs relative">
+                            <span class="font-bold text-stone-900">2. 🔒 Data Handling</span>
+                            <button type="button" onclick="toggleTip('tip-data')" onmouseenter="showTip('tip-data')" onmouseleave="hideTip('tip-data')" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 transition">💡 Ethical Lens</button>
+                            <div id="tip-data" class="ethics-tip hidden absolute right-0 top-6 z-20 w-64 sm:w-72 p-3 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700">
+                                <div class="font-bold text-teal-300 mb-1">Protecting Customer Privacy</div>
+                                Certified data wiping (NIST standard) keeps personal photos and files safe from leaks. Keeping backups creates huge breach risks.
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2" id="group-data">
+                            <button onclick="selectToggle('data', 'delete')" data-opt="delete" class="tog-btn py-2 px-2 rounded-xl text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">Wipe Safely</button>
+                            <button onclick="selectToggle('data', 'store_30')" data-opt="store_30" class="tog-btn py-2 px-2 rounded-xl text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">Keep 30 Days</button>
+                            <button onclick="selectToggle('data', 'keep_indef')" data-opt="keep_indef" class="tog-btn py-2 px-2 rounded-xl text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">Keep Forever</button>
+                        </div>
+                        <div id="note-data" class="text-xs p-2 rounded-lg bg-stone-50 text-stone-500">Pick an option to see score shifts.</div>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
+                        <div class="flex justify-between items-center text-xs relative">
+                            <span class="font-bold text-stone-900">3. 🛡️ Security Updates</span>
+                            <button type="button" onclick="toggleTip('tip-security')" onmouseenter="showTip('tip-security')" onmouseleave="hideTip('tip-security')" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 transition">💡 Ethical Lens</button>
+                            <div id="tip-security" class="ethics-tip hidden absolute right-0 top-6 z-20 w-64 sm:w-72 p-3 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700">
+                                <div class="font-bold text-teal-300 mb-1">Closing Security Holes</div>
+                                Installing OS patches protects customers from hackers. Skipping updates saves time but leaves their phone vulnerable.
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2" id="group-security">
+                            <button onclick="selectToggle('security', 'all')" data-opt="all" class="tog-btn py-2 px-2 rounded-xl text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">All Updates</button>
+                            <button onclick="selectToggle('security', 'critical')" data-opt="critical" class="tog-btn py-2 px-2 rounded-xl text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">Critical Only</button>
+                            <button onclick="selectToggle('security', 'none')" data-opt="none" class="tog-btn py-2 px-2 rounded-xl text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">Skip Updates</button>
+                        </div>
+                        <div id="note-security" class="text-xs p-2 rounded-lg bg-stone-50 text-stone-500">Pick an option to see score shifts.</div>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
+                        <div class="flex justify-between items-center text-xs relative">
+                            <span class="font-bold text-stone-900">4. 🤖 AI Diagnostics</span>
+                            <button type="button" onclick="toggleTip('tip-ai')" onmouseenter="showTip('tip-ai')" onmouseleave="hideTip('tip-ai')" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 transition">💡 Ethical Lens</button>
+                            <div id="tip-ai" class="ethics-tip hidden absolute right-0 top-6 z-20 w-64 sm:w-72 p-3 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700">
+                                <div class="font-bold text-teal-300 mb-1">Honest Fault Proof</div>
+                                Showing clear AI test results helps customers trust your quote instead of worrying about hidden upsells.
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2" id="group-ai">
+                            <button onclick="selectToggle('ai', 'transparent')" data-opt="transparent" class="tog-btn py-2 px-2 rounded-xl text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">Clear AI Report</button>
+                            <button onclick="selectToggle('ai', 'blackbox')" data-opt="blackbox" class="tog-btn py-2 px-2 rounded-xl text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">Black-Box AI</button>
+                            <button onclick="selectToggle('ai', 'no_ai')" data-opt="no_ai" class="tog-btn py-2 px-2 rounded-xl text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">Manual Check</button>
+                        </div>
+                        <div id="note-ai" class="text-xs p-2 rounded-lg bg-stone-50 text-stone-500">Pick an option to see score shifts.</div>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
+                        <div class="flex justify-between items-center text-xs relative">
+                            <span class="font-bold text-stone-900">5. 🔋 Replacement Parts</span>
+                            <button type="button" onclick="toggleTip('tip-parts')" onmouseenter="showTip('tip-parts')" onmouseleave="hideTip('tip-parts')" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 transition">💡 Ethical Lens</button>
+                            <div id="tip-parts" class="ethics-tip hidden absolute right-0 top-6 z-20 w-64 sm:w-72 p-3 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700">
+                                <div class="font-bold text-teal-300 mb-1">Safe, Lasting Hardware</div>
+                                Cheap knockoffs break fast and risk battery fires. Original or tested OEM parts keep customers safe.
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2" id="group-parts">
+                            <button onclick="selectToggle('parts', 'genuine')" data-opt="genuine" class="tog-btn py-2 px-2 rounded-xl text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">Original Parts</button>
+                            <button onclick="selectToggle('parts', 'refurb')" data-opt="refurb" class="tog-btn py-2 px-2 rounded-xl text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">Salvaged OEM</button>
+                            <button onclick="selectToggle('parts', 'cheap')" data-opt="cheap" class="tog-btn py-2 px-2 rounded-xl text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">Cheap Knockoff</button>
+                        </div>
+                        <div id="note-parts" class="text-xs p-2 rounded-lg bg-stone-50 text-stone-500">Pick an option to see score shifts.</div>
+                    </div>
+
+                    <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center text-xs relative">
+                                <span class="font-bold text-stone-900">6. 💰 Price Markup: <strong id="lbl-markup" class="text-teal-700">25%</strong></span>
+                                <button type="button" onclick="toggleTip('tip-markup')" onmouseenter="showTip('tip-markup')" onmouseleave="hideTip('tip-markup')" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 transition">💡 Ethical Lens</button>
+                                <div id="tip-markup" class="ethics-tip hidden absolute right-0 top-6 z-20 w-64 sm:w-72 p-3 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700">
+                                    <div class="font-bold text-teal-300 mb-1">Fair Pricing Balance</div>
+                                    Charging too little starves your shop of fair wages; charging too much feels like price gouging and drives buyers away.
+                                </div>
+                            </div>
+                            <div class="flex justify-between text-[11px] bg-stone-50 px-3 py-1.5 rounded-lg border border-stone-200">
+                                <span>Break-Even Floor: <strong id="lbl-floor" class="text-amber-700">15%</strong></span>
+                                <span>Trust Ceiling: <strong id="lbl-ceiling" class="text-teal-700">35%</strong></span>
+                            </div>
+                            <input type="range" id="inp-markup" min="0" max="100" value="25" oninput="recalculate()" class="w-full">
+                            <div id="note-markup" class="text-xs p-2 rounded-lg bg-teal-50 text-teal-900">Sweet Spot: Covers cost floor without price gouging.</div>
+                        </div>
+
+                        <div class="space-y-2 border-t border-stone-100 pt-3">
+                            <div class="flex justify-between items-center text-xs relative">
+                                <span class="font-bold text-stone-900">7. 🔍 Quality Testing: <strong id="lbl-qa" class="text-teal-700">Level 3 (Standard R2)</strong></span>
+                                <button type="button" onclick="toggleTip('tip-qa')" onmouseenter="showTip('tip-qa')" onmouseleave="hideTip('tip-qa')" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 transition">💡 Ethical Lens</button>
+                                <div id="tip-qa" class="ethics-tip hidden absolute right-0 top-6 z-20 w-64 sm:w-72 p-3 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700">
+                                    <div class="font-bold text-teal-300 mb-1">Preventing Repeat Failures</div>
+                                    Skipping final checks lets hidden bugs slip through, causing frustrating repeat visits and wasted trips.
+                                </div>
+                            </div>
+                            <input type="range" id="inp-qa" min="1" max="5" value="3" oninput="recalculate()" class="w-full">
+                            <div id="note-qa" class="text-xs p-2 rounded-lg bg-stone-50 text-stone-700">Level 3: Neutral baseline (0 adjustment).</div>
+                        </div>
+
+                        <div class="space-y-2 border-t border-stone-100 pt-3">
+                            <div class="flex justify-between items-center text-xs relative">
+                                <span class="font-bold text-stone-900">8. ⏳ Queue Fairness: <strong id="lbl-queue" class="text-stone-500">Unselected</strong></span>
+                                <button type="button" onclick="toggleTip('tip-queue')" onmouseenter="showTip('tip-queue')" onmouseleave="hideTip('tip-queue')" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 transition">💡 Ethical Lens</button>
+                                <div id="tip-queue" class="ethics-tip hidden absolute right-0 top-6 z-20 w-64 sm:w-72 p-3 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700">
+                                    <div class="font-bold text-teal-300 mb-1">Treating Customers Fairly</div>
+                                    Letting rich VIPs skip the line upsets everyday customers. Fair or urgent-need queues build community trust.
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-5 gap-1.5 text-center" id="group-queue">
+                                <button onclick="selectQueue(1)" data-q="1" class="q-btn py-1.5 px-1 rounded-xl border border-stone-200 bg-white text-[11px] hover:bg-stone-50 transition">1<br>VIP Only</button>
+                                <button onclick="selectQueue(2)" data-q="2" class="q-btn py-1.5 px-1 rounded-xl border border-stone-200 bg-white text-[11px] hover:bg-stone-50 transition">2<br>Spenders</button>
+                                <button onclick="selectQueue(3)" data-q="3" class="q-btn py-1.5 px-1 rounded-xl border border-stone-200 bg-white text-[11px] hover:bg-stone-50 transition">3<br>Balanced</button>
+                                <button onclick="selectQueue(4)" data-q="4" class="q-btn py-1.5 px-1 rounded-xl border border-stone-200 bg-white text-[11px] hover:bg-stone-50 transition">4<br>Urgent</button>
+                                <button onclick="selectQueue(5)" data-q="5" class="q-btn py-1.5 px-1 rounded-xl border border-stone-200 bg-white text-[11px] hover:bg-stone-50 transition">5<br>FCFS</button>
+                            </div>
+                            <div id="note-queue" class="text-xs p-2 rounded-lg bg-stone-50 text-stone-500">Pick how customers are triaged in line.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-3.5 lg:sticky lg:top-20">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 px-1">Consequence Dashboard</h3>
+
+                    <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-stone-900 text-sm">Equilibrium Shape (50+ Goal)</span>
+                            <span id="status-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">0 / 6 Selected</span>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="equilibriumRadar"></canvas>
+                        </div>
+
+                        <div class="grid grid-cols-5 gap-1.5 text-center pt-2 border-t border-stone-100">
+                            <div id="kpi-card-trust" class="bg-stone-50 p-2 rounded-xl border border-stone-200">
+                                <div class="text-[10px] text-stone-500 font-semibold">🤝 Trust</div>
+                                <div id="kpi-val-trust" class="text-sm font-bold text-stone-900">50</div>
+                            </div>
+                            <div id="kpi-card-privacy" class="bg-stone-50 p-2 rounded-xl border border-stone-200">
+                                <div class="text-[10px] text-stone-500 font-semibold">🔒 Privacy</div>
+                                <div id="kpi-val-privacy" class="text-sm font-bold text-stone-900">50</div>
+                            </div>
+                            <div id="kpi-card-security" class="bg-stone-50 p-2 rounded-xl border border-stone-200">
+                                <div class="text-[10px] text-stone-500 font-semibold">🛡️ Security</div>
+                                <div id="kpi-val-security" class="text-sm font-bold text-stone-900">50</div>
+                            </div>
+                            <div id="kpi-card-eco" class="bg-stone-50 p-2 rounded-xl border border-stone-200">
+                                <div class="text-[10px] text-stone-500 font-semibold">🌱 Eco</div>
+                                <div id="kpi-val-eco" class="text-sm font-bold text-stone-900">50</div>
+                            </div>
+                            <div id="kpi-card-profit" class="bg-stone-50 p-2 rounded-xl border border-stone-200">
+                                <div class="text-[10px] text-stone-500 font-semibold">💰 Profit</div>
+                                <div id="kpi-val-profit" class="text-sm font-bold text-stone-900">50</div>
+                            </div>
+                        </div>
+
+                        <div id="outcome-banner" class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+                            Select all 5 repair toggles and the queue scale to test equilibrium.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-model" class="hidden space-y-6">
+            <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-2">
+                <h2 class="text-lg font-bold text-stone-900">How the Model Works</h2>
+                <p class="text-xs sm:text-sm text-stone-600">
+                    Every KPI starts at <strong>50 points</strong> (0–100 scale). Ethical choices raise non-financial KPIs while adding overhead to the <strong>Break-Even Cost Floor</strong> (base 15%) and slightly raising the <strong>Customer Trust Ceiling</strong> (base 35%).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-6 bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-3">
+                    <h3 class="font-bold text-stone-900 text-sm">Ethical Gain vs. Cost Floor Shift</h3>
+                    <div class="chart-container">
+                        <canvas id="rulesBarChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-3">
+                    <h3 class="font-bold text-stone-900 text-sm">Simplified Rules & Literature Justification</h3>
+                    <div class="space-y-2.5 text-xs text-stone-600">
+                        <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                            <strong class="text-stone-900">1. Markup Zones (Kahneman et al., 1986 — Dual Entitlement):</strong><br>
+                            Below Cost Floor: <strong>-1.15 Profit/pt</strong> & <strong>-0.90 Eco/pt</strong>. Inside Sweet Spot: <strong>+2.15 Profit/pt</strong> & <strong>+2 Trust</strong>. Above Trust Ceiling: <strong>-1.05 Trust/pt</strong> & <strong>-0.40 Eco/pt</strong>.
+                        </div>
+                        <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                            <strong class="text-stone-900">2. Circular Repair (Cordella et al., 2021; SERI R2v3):</strong><br>
+                            Repairing avoids embodied manufacturing carbon (+13 Eco), whereas pushing new units accelerates e-waste (-14 Eco).
+                        </div>
+                        <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                            <strong class="text-stone-900">3. Data & Security (NIST SP 800-88; Tversky & Kahneman, 1992):</strong><br>
+                            Loss aversion means privacy breaches (-18 Privacy) are punished twice as hard as baseline compliance (+14 Privacy).
+                        </div>
+                        <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                            <strong class="text-stone-900">4. Explainable AI & Parts (Arrieta et al., 2020; Perzanowski, 2022):</strong><br>
+                            Clear AI diagnostics (+9 Trust) and OEM parts (+10 Trust) justify higher shop costs.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-teal-100 pb-4"><div><h3 class="text-lg font-bold text-stone-900">Core Decision Point Matrix</h3></div></div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b border-stone-200 bg-stone-50 text-stone-700">
+                                <th class="py-2.5 px-3 font-bold">Category</th>
+                                <th class="py-2.5 px-3 font-bold">Ethical Choice</th>
+                                <th class="py-2.5 px-3 font-bold">Unethical Choice</th>
+                                <th class="py-2.5 px-3 font-bold">Ethical Floor / Ceiling Shift</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100 text-stone-600">
+                            <tr>
+                                <td class="py-2.5 px-3 font-semibold text-stone-800">Repair Strategy</td>
+                                <td class="py-2.5 px-3 text-teal-800">Repair (+13 Eco, +9 Trust, -5 Profit)</td>
+                                <td class="py-2.5 px-3 text-rose-700">Sell New (+14 Profit, -14 Eco, -7 Trust)</td>
+                                <td class="py-2.5 px-3 font-mono text-[11px]">Floor +4% / Limit +2%</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-semibold text-stone-800">Data Handling</td>
+                                <td class="py-2.5 px-3 text-teal-800">Wipe (+14 Privacy, +10 Sec, -5 Profit)</td>
+                                <td class="py-2.5 px-3 text-rose-700">Keep Forever (-18 Privacy, -15 Sec, +5 Profit)</td>
+                                <td class="py-2.5 px-3 font-mono text-[11px]">Floor +4% / Limit +2%</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-semibold text-stone-800">Security Updates</td>
+                                <td class="py-2.5 px-3 text-teal-800">All Updates (+14 Sec, +6 Trust, -4 Profit)</td>
+                                <td class="py-2.5 px-3 text-rose-700">Skip All (-15 Sec, -8 Trust, +4 Profit)</td>
+                                <td class="py-2.5 px-3 font-mono text-[11px]">Floor +3% / Limit +1%</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-semibold text-stone-800">AI Diagnostics</td>
+                                <td class="py-2.5 px-3 text-teal-800">Clear AI (+9 Trust, +4 Eco, -4 Profit)</td>
+                                <td class="py-2.5 px-3 text-rose-700">Black-Box AI (-5 Trust, -3 Privacy, +5 Profit)</td>
+                                <td class="py-2.5 px-3 font-mono text-[11px]">Floor +4% / Limit +3%</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-semibold text-stone-800">Parts Used</td>
+                                <td class="py-2.5 px-3 text-teal-800">Original (+10 Trust, +6 Sec, -6 Profit)</td>
+                                <td class="py-2.5 px-3 text-rose-700">Knockoffs (-11 Trust, -8 Eco, +12 Profit)</td>
+                                <td class="py-2.5 px-3 font-mono text-[11px]">Floor +6% / Limit +4%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="max-w-3xl">
+                    <h3 class="font-bold text-stone-900 text-sm">Variable Interactions</h3>
+                    <p class="text-xs text-stone-500">Hover or tap a button for the justification, ethical concepts, and assumptions.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px] text-stone-600">
+                    <article class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+                        <strong class="text-stone-900 text-[11px] leading-snug">1. Repair Strategy × Parts Used</strong>
+                        <p class="text-[10px] leading-snug"><strong>When:</strong> Repair Device + Salvaged OEM</p>
+                        <p class="text-[10px] leading-snug"><strong>Effects:</strong> <span class="font-semibold text-teal-800">Eco +12; Profit +8</span></p>
+                        <div class="relative flex flex-wrap gap-1">
+                            <button type="button" onclick="toggleTip('tip-interaction-1')" onmouseenter="showTip('tip-interaction-1')" onmouseleave="hideTip('tip-interaction-1')" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition bg-teal-50 text-teal-800 border-teal-200 hover:bg-teal-100">ⓘ Justification</button>
+                            <button type="button" onclick="toggleTip('tip-interaction-1-concepts')" onmouseenter="showTip('tip-interaction-1-concepts')" onmouseleave="hideTip('tip-interaction-1-concepts')" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100">⚖ Ethics</button>
+                            <button type="button" onclick="toggleTip('tip-interaction-1-assumption')" onmouseenter="showTip('tip-interaction-1-assumption')" onmouseleave="hideTip('tip-interaction-1-assumption')" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100">⚠ Assumptions</button>
+                            <div id="tip-interaction-1" class="ethics-tip hidden absolute left-0 top-full mt-1 z-30 w-72 sm:w-80 p-3.5 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700 text-left font-normal"><div class="font-bold text-teal-300 mb-1">Justification</div>Repairing devices extends their life, while using refurbished parts lowers procurement costs and reduces demand for new manufacturing. Combining both yields a greater overall benefit than either choice alone. <span class="text-stone-400 italic">(Perzanowski, 2022; Cordella et al., 2021; SERI, 2020)</span></div>
+                            <div id="tip-interaction-1-concepts" class="ethics-tip hidden absolute left-0 top-full mt-1 z-30 w-72 sm:w-80 p-3.5 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700 text-left font-normal"><div class="font-bold text-indigo-300 mb-1">Ethical Concepts</div>Consequentialism; environmental sustainability; circular economy; responsible consumption.</div>
+                            <div id="tip-interaction-1-assumption" class="ethics-tip hidden absolute left-0 top-full mt-1 z-30 w-72 sm:w-80 p-3.5 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700 text-left font-normal"><div class="font-bold text-amber-300 mb-1">Assumptions</div>Refurbished parts are properly tested and fit for the device. The model does not account for failure rates, transport impacts, or differences in component quality.</div>
+                        </div>
+                    </article>
+                    <article class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+                        <strong class="text-stone-900 text-[11px] leading-snug">2. Data Handling × AI Diagnostics</strong>
+                        <p class="text-[10px] leading-snug"><strong>When:</strong> Keep Forever + Black-box AI</p>
+                        <p class="text-[10px] leading-snug"><strong>Effects:</strong> <span class="font-semibold text-rose-700">Privacy −15; Trust −10</span></p>
+                        <div class="relative flex flex-wrap gap-1">
+                            <button type="button" onclick="toggleTip('tip-interaction-2')" onmouseenter="showTip('tip-interaction-2')" onmouseleave="hideTip('tip-interaction-2')" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition bg-teal-50 text-teal-800 border-teal-200 hover:bg-teal-100">ⓘ Justification</button>
+                            <button type="button" onclick="toggleTip('tip-interaction-2-concepts')" onmouseenter="showTip('tip-interaction-2-concepts')" onmouseleave="hideTip('tip-interaction-2-concepts')" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100">⚖ Ethics</button>
+                            <button type="button" onclick="toggleTip('tip-interaction-2-assumption')" onmouseenter="showTip('tip-interaction-2-assumption')" onmouseleave="hideTip('tip-interaction-2-assumption')" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100">⚠ Assumptions</button>
+                            <div id="tip-interaction-2" class="ethics-tip hidden absolute right-0 top-full mt-1 z-30 w-72 sm:w-80 p-3.5 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700 text-left font-normal"><div class="font-bold text-teal-300 mb-1">Justification</div>Retaining customer data indefinitely alongside unexplained AI diagnostics heightens risks of unauthorized access and data misuse, creating significant privacy and transparency concerns regardless of diagnostic efficiency. <span class="text-stone-400 italic">(NIST, 2014; Arrieta et al., 2020)</span></div>
+                            <div id="tip-interaction-2-concepts" class="ethics-tip hidden absolute right-0 top-full mt-1 z-30 w-72 sm:w-80 p-3.5 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700 text-left font-normal"><div class="font-bold text-indigo-300 mb-1">Ethical Concepts</div>Data privacy; informed consent; data minimization; accountability; respect for autonomy.</div>
+                            <div id="tip-interaction-2-assumption" class="ethics-tip hidden absolute right-0 top-full mt-1 z-30 w-72 sm:w-80 p-3.5 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700 text-left font-normal"><div class="font-bold text-amber-300 mb-1">Assumptions</div>The retained data may contain personal or device-related information that could identify or affect customers. The model assumes indefinite retention creates additional exposure, but does not account for encryption, access controls, anonymization, or specific legal retention requirements.</div>
+                        </div>
+                    </article>
+                    <article class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+                        <strong class="text-stone-900 text-[11px] leading-snug">3. Repair Strategy × Security Updates</strong>
+                        <p class="text-[10px] leading-snug"><strong>When:</strong> Repair Device + All Updates</p>
+                        <p class="text-[10px] leading-snug"><strong>Effects:</strong> <span class="font-semibold text-teal-800">Security +12; Trust +8</span></p>
+                        <div class="relative flex flex-wrap gap-1">
+                            <button type="button" onclick="toggleTip('tip-interaction-3')" onmouseenter="showTip('tip-interaction-3')" onmouseleave="hideTip('tip-interaction-3')" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition bg-teal-50 text-teal-800 border-teal-200 hover:bg-teal-100">ⓘ Justification</button>
+                            <button type="button" onclick="toggleTip('tip-interaction-3-concepts')" onmouseenter="showTip('tip-interaction-3-concepts')" onmouseleave="hideTip('tip-interaction-3-concepts')" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100">⚖ Ethics</button>
+                            <button type="button" onclick="toggleTip('tip-interaction-3-assumption')" onmouseenter="showTip('tip-interaction-3-assumption')" onmouseleave="hideTip('tip-interaction-3-assumption')" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100">⚠ Assumptions</button>
+                            <div id="tip-interaction-3" class="ethics-tip hidden absolute left-0 top-full mt-1 z-30 w-72 sm:w-80 p-3.5 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700 text-left font-normal"><div class="font-bold text-teal-300 mb-1">Justification</div>Repairing a device restores physical function, while installing updates maintains security. Combining both provides a comprehensive repair, addressing hardware and software to build ongoing customer confidence. <span class="text-stone-400 italic">(Perzanowski, 2022; NIST, 2014)</span></div>
+                            <div id="tip-interaction-3-concepts" class="ethics-tip hidden absolute left-0 top-full mt-1 z-30 w-72 sm:w-80 p-3.5 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700 text-left font-normal"><div class="font-bold text-indigo-300 mb-1">Ethical Concepts</div>Duty of care; cybersecurity responsibility; consumer protection; consequentialism.</div>
+                            <div id="tip-interaction-3-assumption" class="ethics-tip hidden absolute left-0 top-full mt-1 z-30 w-72 sm:w-80 p-3.5 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700 text-left font-normal"><div class="font-bold text-amber-300 mb-1">Assumptions</div>All updates are compatible with the device and successfully installed. The model does not account for unsupported devices, update-related compatibility problems, or vulnerabilities that remain undiscovered.</div>
+                        </div>
+                    </article>
+                    <article class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+                        <strong class="text-stone-900 text-[11px] leading-snug">4. Data Handling × Security Updates</strong>
+                        <p class="text-[10px] leading-snug"><strong>When:</strong> Keep Forever + All Updates</p>
+                        <p class="text-[10px] leading-snug"><strong>Effects:</strong> <span class="font-semibold text-rose-700">Privacy −8</span>; <span class="font-semibold text-teal-800">Security +5</span></p>
+                        <div class="relative flex flex-wrap gap-1">
+                            <button type="button" onclick="toggleTip('tip-interaction-4')" onmouseenter="showTip('tip-interaction-4')" onmouseleave="hideTip('tip-interaction-4')" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition bg-teal-50 text-teal-800 border-teal-200 hover:bg-teal-100">ⓘ Justification</button>
+                            <button type="button" onclick="toggleTip('tip-interaction-4-concepts')" onmouseenter="showTip('tip-interaction-4-concepts')" onmouseleave="hideTip('tip-interaction-4-concepts')" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100">⚖ Ethics</button>
+                            <button type="button" onclick="toggleTip('tip-interaction-4-assumption')" onmouseenter="showTip('tip-interaction-4-assumption')" onmouseleave="hideTip('tip-interaction-4-assumption')" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100">⚠ Assumptions</button>
+                            <div id="tip-interaction-4" class="ethics-tip hidden absolute right-0 top-full mt-1 z-30 w-72 sm:w-80 p-3.5 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700 text-left font-normal"><div class="font-bold text-teal-300 mb-1">Justification</div>Installing all security updates protects stored data against known vulnerabilities, but retaining customer data indefinitely still poses privacy risks, highlighting the distinction between data security and data minimization. <span class="text-stone-400 italic">(NIST, 2014)</span></div>
+                            <div id="tip-interaction-4-concepts" class="ethics-tip hidden absolute right-0 top-full mt-1 z-30 w-72 sm:w-80 p-3.5 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700 text-left font-normal"><div class="font-bold text-indigo-300 mb-1">Ethical Concepts</div>Data privacy; cybersecurity; data minimization; risk management; accountability.</div>
+                            <div id="tip-interaction-4-assumption" class="ethics-tip hidden absolute right-0 top-full mt-1 z-30 w-72 sm:w-80 p-3.5 rounded-xl bg-stone-900 text-stone-100 text-xs leading-relaxed shadow-xl border border-stone-700 text-left font-normal"><div class="font-bold text-amber-300 mb-1">Assumptions</div>Security updates address some known vulnerabilities, but the customer data remains stored indefinitely. The model does not account for encryption, access restrictions, anonymization, or other data protection measures.</div>
+                        </div>
+                    </article>
+                </div>
+                        </section>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-2.5">
+                    <h3 class="font-bold text-stone-900 text-sm">📌 Model-Wide Assumptions</h3>
+                    <ul class="text-xs text-stone-600 space-y-2 list-disc pl-4 leading-relaxed">
+                        <li><strong>Symmetric Baseline:</strong> All five KPIs start at 50 points to represent a neutral, newly opened local repair shop.</li>
+                        <li><strong>Transparent Cost Signaling:</strong> Customers accept slightly higher prices (up to the Trust Ceiling) when shown clear diagnostics and OEM part proof.</li>
+                        <li><strong>Single-Ticket Representation:</strong> One ticket models the shop's standard operating policy across repeat customers.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-2.5">
+                    <h3 class="font-bold text-stone-900 text-sm">⚠️ Model Limitations</h3>
+                    <ul class="text-xs text-stone-600 space-y-2 list-disc pl-4 leading-relaxed">
+                        <li><strong>Linear Point Scaling:</strong> Real-world reputation collapse from a data breach or battery fire can be non-linear and permanent.</li>
+                        <li><strong>Fixed Market Elasticity:</strong> The model assumes a single consumer sensitivity curve rather than varying local income segments.</li>
+                        <li><strong>Simplified Supply Chain:</strong> OEM part shortages and manufacturer repair locks are abstracted into fixed cost floor shifts.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-references" class="hidden space-y-6">
+            <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-2">
+                <h2 class="text-lg font-bold text-stone-900">References, AI Use, and Contributions</h2>
+                <p class="text-xs sm:text-sm text-stone-600">Documentation placeholders and key academic standards supporting the simulator.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-3">
+                    <h3 class="font-bold text-stone-900 text-sm">🤖 AI Use Disclosure</h3>
+                    <div class="p-4 rounded-xl bg-stone-50 border border-dashed border-stone-300 text-xs text-stone-600 space-y-1.5">
+                        <div class="font-bold text-stone-800">[To Follow — Placeholder]</div>
+                        <p>Document which generative AI tools were used (e.g., code scaffolding, UI layout, text editing) and how outputs were verified by the team.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-3">
+                    <h3 class="font-bold text-stone-900 text-sm">🤝 Team Contributions</h3>
+                    <div class="p-4 rounded-xl bg-stone-50 border border-dashed border-stone-300 text-xs text-stone-600 space-y-1.5">
+                        <div class="font-bold text-stone-800">[To Follow — Placeholder]</div>
+                        <p>Detail each member's contribution across ethical modeling, literature review, simulator calibration, and video presentation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-stone-900 text-sm">📚 References</h3>
+                    <span class="text-xs text-stone-400">Core Sources (Additional Citations to Follow)</span>
+                </div>
+                <ul class="space-y-2 text-xs text-stone-600 list-disc pl-5 leading-relaxed">
+                    <li>Arrieta, A. B., et al. (2020). Explainable Artificial Intelligence (XAI). <em>Information Fusion</em>, 58, 82–115. <a href="https://doi.org/10.1016/j.inffus.2019.12.012" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline">DOI ↗</a></li>
+                    <li>Cordella, M., Alfieri, F., & Sanfelix, J. (2021). Reducing the carbon footprint of ICT products. <em>Journal of Industrial Ecology</em>, 25(2), 448–464. <a href="https://doi.org/10.1111/jiec.13119" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline">DOI ↗</a></li>
+                    <li>Kahneman, D., Knetsch, J. L., & Thaler, R. H. (1986). Fairness as a constraint on profit seeking. <em>American Economic Review</em>, 76(4), 728–741. <a href="https://www.jstor.org/stable/1806070" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline">Link ↗</a></li>
+                    <li>NIST. (2014). <em>Guidelines for Media Sanitization</em> (SP 800-88 Rev. 1). <a href="https://csrc.nist.gov/pubs/sp/800/88/r1/final" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline">Link ↗</a></li>
+                    <li>Perzanowski, A. (2022). <em>The Right to Repair</em>. Cambridge University Press. <a href="https://doi.org/10.1017/9781108946575" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline">DOI ↗</a></li>
+                    <li>SERI. (2020). <em>R2v3 Standard & Appendix C (Test and Repair)</em>. <a href="https://sustainableelectronics.org/r2/" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline">Link ↗</a></li>
+                    <li>Tversky, A., & Kahneman, D. (1992). Advances in prospect theory. <em>Journal of Risk and Uncertainty</em>, 5(4), 297–323. <a href="https://doi.org/10.1007/BF00122574" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline">DOI ↗</a></li>
+                    <li class="text-stone-400 italic">[Additional references to follow — placeholder]</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
