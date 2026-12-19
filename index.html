@@ -45,6 +45,9 @@
                 <p class="text-sm sm:text-base text-stone-600 max-w-2xl leading-relaxed">
                     Step into the shoes of an electronics repair shop owner. Balance customer trust, data privacy, security, and e-waste reduction against real financial margins.
                 </p>
+                <p class="text-sm sm:text-base text-stone-600 max-w-2xl leading-relaxed">
+                    Stakeholders: Business Owners, Customers, Employees (Repair Technicians), Environment/Community.
+                </p>
                 <div class="pt-1">
                     <button onclick="switchPage('simulator')" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition">Launch Simulator →</button>
                 </div>
@@ -130,6 +133,14 @@
                         <span class="text-[11px] text-stone-400">Hover or tap 💡 ⓘ ⚡ for details</span>
                     </div>
 
+                    <div class="px-1 ">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="text-sm font-bold text-stone-900">📋 Policy Choices</h4>
+                            <span class="text-[11px] font-semibold text-stone-400">Decisions 1–5</span>
+                        </div>
+                        <p class="text-xs text-stone-500 mt-0.5">Choose how each repair is handled. Every option trades points between the five indicators.</p>
+                    </div>
+
                     <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-2.5">
                         <div class="flex justify-between items-center text-xs relative">
                             <span class="font-bold text-stone-900">1. 🔧 Repair Strategy</span>
@@ -213,6 +224,14 @@
                             <button onclick="selectToggle('parts', 'cheap')" data-opt="cheap" class="tog-btn py-2 px-2 rounded-xl text-xs font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 transition">Cheap Knockoff</button>
                         </div>
                         <div id="note-parts" class="text-xs p-2 rounded-lg bg-stone-50 text-stone-500">Pick an option to see score shifts.</div>
+                    </div>
+
+                    <div class="px-1 mt-2 pt-4 border-t border-stone-200">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="text-sm font-bold text-stone-900">⚙️ Shop Settings</h4>
+                            <span class="text-[11px] font-semibold text-stone-400">Decisions 6–8</span>
+                        </div>
+                        <p class="text-xs text-stone-500 mt-0.5">Set how the shop operates: what you charge, how thoroughly you test, and who gets served first.</p>
                     </div>
 
                     <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm space-y-4">
